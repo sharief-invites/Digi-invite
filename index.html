@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ayaan &amp; Zoya — Royal Wedding WebApp | Sample by Digi-invite.io</title>
+
+  <!-- Open Graph / WhatsApp Link Preview Tags -->
+  <meta name="description" content="With the blessings of Almighty Allah, we cordially invite you to the royal wedding celebrations of Ayaan &amp; Zoya on 17–19 December 2026 in Jaipur, Rajasthan." />
+  <meta property="og:title" content="Ayaan &amp; Zoya — Royal Wedding WebApp" />
+  <meta property="og:description" content="17 – 19 December 2026 · Jaipur, Rajasthan · Tap the emerald wax seal to open your interactive invitation." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Magazine-Grade Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       ROYAL MUGHAL EDITORIAL — SPLIT-COMPLEMENTARY LIGHT LUXURY TOKENS
+       ========================================================================= */
+    :root {
+      --alabaster: #FAF6F0;
+      --emerald: #0E4D45;
+      --emerald-deep: #09352F;
+      --charcoal: #152925;
+      --ink-muted: #4C635E;
+      --gold: #C49A52;
+      --gold-bright: #D6B16A;
+      --rose-clay: #C48B7E;
+      --card-glass: rgba(253, 250, 245, 0.84);
+      --card-tint: rgba(246, 242, 234, 0.86);
+      --shadow-luxury: 0 18px 46px rgba(14, 77, 69, 0.08), 0 3px 12px rgba(196, 154, 82, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--alabaster);
+      color: var(--charcoal);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .font-arabic   { font-family: 'Amiri', serif; }
+    .font-script   { font-family: 'Great Vibes', cursive; }
+    .font-serif-ed { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-ui       { font-family: 'Montserrat', sans-serif; }
+
+    /* =========================================================================
+       LAYER A: SCROLL-INTERPOLATED SILK WASH & AMBIENT HALOS
+       ========================================================================= */
+    #bg-wash-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 16%, rgba(196, 154, 82, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 86% 78%, rgba(14, 77, 69, 0.08) 0%, transparent 52%);
+    }
+
+    .ambient-halo {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(74px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      will-change: transform, opacity;
+    }
+
+    .halo-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -85px;
+      background: radial-gradient(circle, rgba(214, 177, 106, 0.42), transparent 72%);
+      animation: haloFloatA 18s ease-in-out infinite alternate;
+    }
+
+    .halo-2 {
+      width: 350px;
+      height: 350px;
+      bottom: 8%;
+      left: -100px;
+      background: radial-gradient(circle, rgba(196, 139, 126, 0.34), transparent 72%);
+      animation: haloFloatB 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloFloatA {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-40px, 46px, 0) scale(1.12); }
+    }
+
+    @keyframes haloFloatB {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(44px, -36px, 0) scale(1.10); }
+    }
+
+    /* =========================================================================
+       LAYER B & C: HIGH-DPI LIVE CANVAS & FOIL-STAMPED SVG ORNAMENTS
+       ========================================================================= */
+    #live-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #ornament-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .parallax-ornament {
+      position: absolute;
+      will-change: transform;
+      opacity: 0.30;
+      color: var(--gold);
+      filter: drop-shadow(0 2px 8px rgba(196, 154, 82, 0.18));
+    }
+
+    .orn-1 { top: 6%;  left: -48px;  width: 152px; height: 152px; }
+    .orn-2 { top: 22%; right: -30px; width: 134px; height: 184px; opacity: 0.28; color: var(--emerald); }
+    .orn-3 { top: 48%; left: -52px;  width: 164px; height: 164px; opacity: 0.26; }
+    .orn-4 { top: 44%; right: -36px; width: 124px; height: 166px; opacity: 0.26; color: var(--rose-clay); }
+    .orn-5 { top: 73%; left: -26px;  width: 132px; height: 178px; opacity: 0.28; color: var(--emerald); }
+    .orn-6 { top: 82%; right: -46px; width: 154px; height: 154px; opacity: 0.28; }
+
+    /* =========================================================================
+       ZERO-OVERLAP 3-PHASE 3D WAX-SEAL ENVELOPE SPLASH SCREEN
+       ========================================================================= */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 34%, #FFFDF9 0%, #FAF6F0 58%, #EFE7DC 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s ease;
+    }
+
+    #envelope-overlay.dissolving {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #envelope-overlay.opening-ui .env-chrome {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(90vw, 376px);
+      height: 252px;
+      perspective: 1150px;
+      cursor: pointer;
+    }
+
+    .env-body-group {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #FFFDF9 0%, #F0E8DC 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(196, 154, 82, 0.55);
+      box-shadow: 0 26px 58px rgba(14, 77, 69, 0.16), 0 6px 18px rgba(196, 154, 82, 0.22);
+      overflow: hidden;
+    }
+
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .env-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #FAF5EC 0%, #ECE3D6 100%);
+      clip-path: polygon(0 0, 50% 56%, 0 100%);
+    }
+
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #FAF5EC 0%, #EAE0D2 100%);
+      clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+    }
+
+    .env-bottom-fold {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .env-bottom-fold::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #F4ECE0 0%, #E7DDD0 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* Inner Preview Card (z-index: 3 -> cleanly elevates to z-index: 20 unobstructed) */
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      height: 222px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7F1E7 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(196, 154, 82, 0.6);
+      box-shadow: 0 8px 24px rgba(14, 77, 69, 0.12);
+      z-index: 3;
+      opacity: 0.96;
+      transform: translateY(4px) scale(0.96);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.72s ease,
+                  opacity 0.45s ease;
+    }
+
+    .env-letter::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(196, 154, 82, 0.45);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* Top Triangular Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 10;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      opacity: 1;
+      transition: transform 0.40s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      filter: drop-shadow(0 6px 14px rgba(14, 77, 69, 0.12));
+    }
+
+    .env-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #FFFDF9 0%, #EFE6D8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    /* Emerald-and-Gold Embossed Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      z-index: 14;
+      background: radial-gradient(circle at 30% 26%, #237A6E 0%, #0E4D45 55%, #072B26 100%);
+      box-shadow:
+        0 14px 28px rgba(14, 77, 69, 0.38),
+        0 0 0 3px rgba(250, 246, 240, 0.85),
+        0 0 0 5px rgba(196, 154, 82, 0.72),
+        inset 0 2px 5px rgba(214, 177, 106, 0.45),
+        inset 0 -4px 8px rgba(4, 24, 21, 0.6);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(214, 177, 106, 0.75);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 14px 28px rgba(14, 77, 69, 0.36),
+          0 0 0 3px rgba(250, 246, 240, 0.85),
+          0 0 0 5px rgba(196, 154, 82, 0.72),
+          0 0 0 5px rgba(196, 154, 82, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 16px 32px rgba(14, 77, 69, 0.44),
+          0 0 0 3px rgba(250, 246, 240, 0.92),
+          0 0 0 5px rgba(196, 154, 82, 0.85),
+          0 0 0 18px rgba(196, 154, 82, 0);
+      }
+    }
+
+    /* Phase 1 (0ms) */
+    .envelope-stage.phase-1 .wax-seal {
+      transform: translate(-50%, -50%) scale(0.70);
+      opacity: 0;
+      animation: none;
+      pointer-events: none;
+    }
+    .envelope-stage.phase-1 .env-flap {
+      transform: rotateX(178deg);
+    }
+
+    /* Phase 2 (300ms): Flap drops cleanly behind everything */
+    .envelope-stage.phase-2 .env-flap {
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Phase 3 (360ms): Inner card rises unobstructed */
+    .envelope-stage.phase-3 .env-letter {
+      z-index: 20;
+      opacity: 1;
+      transform: translateY(-28px) scale(1.06);
+      box-shadow: 0 28px 60px rgba(14, 77, 69, 0.22), 0 6px 18px rgba(196, 154, 82, 0.25);
+    }
+    .envelope-stage.phase-3 .env-body-group {
+      transform: translateY(36px);
+      opacity: 0.36;
+    }
+
+    /* =========================================================================
+       FROSTED EDITORIAL CARDS, DOUBLE HAIRLINE GOLD FRAMES & CONTROLS
+       ========================================================================= */
+    .editorial-card {
+      position: relative;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 154, 82, 0.42);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .editorial-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(196, 154, 82, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .editorial-card-tint {
+      background: linear-gradient(168deg, rgba(252, 249, 243, 0.90) 0%, rgba(243, 246, 242, 0.88) 100%);
+      border-color: rgba(14, 77, 69, 0.24);
+    }
+
+    .corner-accent {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .ca-tl { top: 13px; left: 13px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 4px; }
+    .ca-tr { top: 13px; right: 13px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 4px; }
+    .ca-bl { bottom: 13px; left: 13px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 4px; }
+    .ca-br { bottom: 13px; right: 13px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 4px; }
+
+    .ornate-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 154, 82, 0.8), transparent);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #136358 0%, #0E4D45 100%);
+      color: #FAF6F0;
+      box-shadow: 0 8px 22px rgba(14, 77, 69, 0.26);
+    }
+
+    .btn-gold-glow {
+      background: linear-gradient(135deg, #D6B16A 0%, #C49A52 100%);
+      color: #152925;
+      box-shadow: 0 8px 24px rgba(196, 154, 82, 0.34);
+    }
+
+    /* Equalizer Bars */
+    .eq-bars i {
+      display: block;
+      width: 2.2px;
+      background: #FAF6F0;
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bars i:nth-child(1) { animation: eqAnim 0.85s ease-in-out infinite 0.0s; }
+    .music-playing .eq-bars i:nth-child(2) { animation: eqAnim 0.72s ease-in-out infinite 0.2s; }
+    .music-playing .eq-bars i:nth-child(3) { animation: eqAnim 0.94s ease-in-out infinite 0.1s; }
+    .music-playing .eq-bars i:nth-child(4) { animation: eqAnim 0.78s ease-in-out infinite 0.3s; }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 3px; }
+      50%      { height: 12px; }
+    }
+
+    /* Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bottom Nav Active Pill */
+    .nav-tab.active {
+      background: linear-gradient(135deg, #136358 0%, #0E4D45 100%);
+      color: #FAF6F0;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(14, 77, 69, 0.28);
+    }
+
+    /* Accordion Smooth Transitions */
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acc-item.open .acc-body {
+      max-height: 220px;
+    }
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Sparkle Burst Particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+    }
+
+    @media print {
+      #envelope-overlay, #top-controls, #bottom-nav, #live-canvas, #ornament-layer, .no-print {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="locked antialiased selection:bg-[#C49A52]/25 selection:text-[#0E4D45]">
+
+  <!-- =========================================================================
+       LAYER A: SCROLL-INTERPOLATED SILK WASH & AMBIENT HALOS
+       ========================================================================= -->
+  <div id="bg-wash-layer"></div>
+  <div class="ambient-halo halo-1" id="halo-1"></div>
+  <div class="ambient-halo halo-2" id="halo-2"></div>
+
+  <!-- =========================================================================
+       LAYER B: HIGH-DPI MUGHAL 8-POINT JAALI LATTICE, SILK RIBBONS & STARLIGHT
+       ========================================================================= -->
+  <canvas id="live-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       LAYER C: 6 BESPOKE FOIL-STAMPED PARALLAX SVG ORNAMENTS
+       ========================================================================= -->
+  <div id="ornament-layer" aria-hidden="true">
+    <!-- Mughal 8-Point Rosette 1 -->
+    <svg class="parallax-ornament orn-1" data-speed="0.14" data-rot="0.06" viewBox="0 0 120 120" fill="none">
+      <g stroke="currentColor" stroke-width="0.9">
+        <rect x="24" y="24" width="72" height="72" rx="4" />
+        <rect x="24" y="24" width="72" height="72" rx="4" transform="rotate(45 60 60)" />
+        <circle cx="60" cy="60" r="48" stroke-dasharray="3 4" />
+        <circle cx="60" cy="60" r="22" />
+        <circle cx="60" cy="60" r="5" fill="currentColor" opacity="0.4" />
+      </g>
+    </svg>
+
+    <!-- Crescent Botanical Sprig 1 -->
+    <svg class="parallax-ornament orn-2" data-speed="-0.12" data-rot="-0.03" viewBox="0 0 120 180" fill="none">
+      <g stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path d="M96 14 C60 52, 48 112, 74 168" />
+        <path d="M72 46 C50 38, 44 52, 66 58" />
+        <path d="M62 80 C36 72, 30 88, 58 92" />
+        <path d="M58 116 C34 112, 32 128, 60 128" />
+        <path d="M66 144 C86 134, 96 148, 70 154" />
+        <circle cx="48" cy="36" r="2.2" fill="currentColor" />
+      </g>
+    </svg>
+
+    <!-- Mughal 8-Point Star Medallion 2 -->
+    <svg class="parallax-ornament orn-3" data-speed="0.16" data-rot="-0.05" viewBox="0 0 120 120" fill="none">
+      <g stroke="currentColor" stroke-width="0.85">
+        <polygon points="60,8 73,47 112,60 73,73 60,112 47,73 8,60 47,47" />
+        <circle cx="60" cy="60" r="34" />
+        <circle cx="60" cy="60" r="52" stroke-dasharray="2 5" />
+      </g>
+    </svg>
+
+    <!-- Scalloped Mughal Arch Frame -->
+    <svg class="parallax-ornament orn-4" data-speed="-0.14" data-rot="0.04" viewBox="0 0 110 150" fill="none">
+      <g stroke="currentColor" stroke-width="0.9">
+        <path d="M20 136 V56 Q55 12 90 56 V136 Z" />
+        <path d="M30 136 V62 Q55 28 80 62 V136" stroke-dasharray="3 3" />
+        <circle cx="55" cy="68" r="10" />
+      </g>
+    </svg>
+
+    <!-- Crescent Botanical Sprig 2 -->
+    <svg class="parallax-ornament orn-5" data-speed="0.11" data-rot="0.02" viewBox="0 0 120 180" fill="none">
+      <g stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path d="M26 14 C58 54, 68 114, 42 168" />
+        <path d="M48 48 C72 40, 78 56, 52 60" />
+        <path d="M58 84 C84 78, 88 94, 58 96" />
+        <path d="M54 120 C78 116, 78 132, 50 132" />
+        <circle cx="78" cy="68" r="2.2" fill="currentColor" />
+      </g>
+    </svg>
+
+    <!-- Mughal 8-Point Rosette 3 -->
+    <svg class="parallax-ornament orn-6" data-speed="-0.13" data-rot="0.06" viewBox="0 0 120 120" fill="none">
+      <g stroke="currentColor" stroke-width="0.9">
+        <rect x="26" y="26" width="68" height="68" rx="6" />
+        <rect x="26" y="26" width="68" height="68" rx="6" transform="rotate(45 60 60)" />
+        <circle cx="60" cy="60" r="48" stroke-dasharray="2 4" />
+        <circle cx="60" cy="60" r="18" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =========================================================================
+       ZERO-OVERLAP 3-PHASE 3D WAX-SEAL ENVELOPE SPLASH SCREEN
+       ========================================================================= -->
+  <div id="envelope-overlay" class="flex flex-col items-center justify-center px-5 py-6">
+    <!-- Personalized Guest Gold Pill -->
+    <div class="env-chrome mb-5 px-4 py-1.5 rounded-full bg-[#FFFDF9]/95 border border-[#C49A52]/65 shadow-sm inline-flex items-center gap-2 transition-opacity duration-300">
+      <span class="text-[#C49A52] text-xs">✦</span>
+      <span class="font-ui text-[9.5px] font-semibold tracking-[0.18em] uppercase text-[#0E4D45]">
+        Specially Invited: <span class="guest-name-slot text-[#9A712C]">Honoured Guest</span>
+      </span>
+    </div>
+
+    <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="Tap emerald wax seal to open royal wedding invitation">
+      <!-- Inner Preview Card -->
+      <div class="env-letter flex flex-col items-center justify-center px-4 py-4 text-center">
+        <div class="font-arabic text-[20px] text-[#0E4D45] leading-snug mb-1">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+        <div class="font-ui text-[8.5px] font-semibold tracking-[0.24em] uppercase text-[#C49A52] mb-1">Royal Wedding Celebrations</div>
+        <div class="font-script text-[36px] text-[#0E4D45] leading-tight">Ayaan &amp; Zoya</div>
+        <div class="text-[13px] italic text-[#4C635E] mt-1">17 – 19 December 2026 · Jaipur</div>
+      </div>
+
+      <!-- Envelope Pocket & Back -->
+      <div class="env-body-group">
+        <div class="env-back"></div>
+        <div class="env-pocket"></div>
+        <div class="env-bottom-fold"></div>
+        <div class="absolute bottom-3.5 inset-x-0 text-center z-[7] text-[13px] italic tracking-wider text-[#0E4D45]">
+          ✦ Khan &amp; Siddiqui Families ✦
+        </div>
+      </div>
+
+      <!-- Top Flap -->
+      <div class="env-flap">
+        <div class="env-flap-shape"></div>
+      </div>
+
+      <!-- Emerald-and-Gold Embossed Wax Seal -->
+      <div class="wax-seal flex items-center justify-center" id="wax-seal">
+        <span class="font-serif-ed text-[25px] font-semibold tracking-wider text-[#FAF6F0] drop-shadow">A&amp;Z</span>
+      </div>
+    </div>
+
+    <button id="open-btn" type="button" class="env-chrome mt-7 px-7 py-3 rounded-full btn-emerald border border-[#C49A52]/50 font-ui text-[10.5px] font-semibold tracking-[0.22em] uppercase active:scale-95 transition-all duration-300">
+      ✦ Tap Seal To Open ✦
+    </button>
+
+    <div class="env-chrome mt-4 font-ui text-[10px] font-medium tracking-[0.22em] uppercase text-[#4C635E] text-center transition-opacity duration-300">
+      17 – 19 December 2026 · Jaipur, Rajasthan
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING TOP-RIGHT CONTROLS (FULLSCREEN + MUSIC EQUALIZER PILL)
+       ========================================================================= -->
+  <div id="top-controls" class="fixed top-3.5 right-3.5 z-[60] flex items-center gap-2 opacity-0 -translate-y-2.5 pointer-events-none transition-all duration-500">
+    <button id="fullscreen-btn" type="button" aria-label="Toggle Fullscreen" class="w-9 h-9 rounded-full btn-emerald border border-[#C49A52]/45 flex items-center justify-center active:scale-95 transition-transform">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
+    <button id="music-btn" type="button" aria-label="Toggle Music" class="h-9 px-3.5 rounded-full btn-emerald border border-[#C49A52]/45 flex items-center gap-2 font-ui text-[10px] font-semibold tracking-[0.14em] uppercase active:scale-95 transition-transform">
+      <span class="eq-bars flex items-end gap-[2.5px] h-3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="music-label">PLAY</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MAIN SCROLLABLE INVITATION CONTENT
+       ========================================================================= -->
+  <main id="main-content" class="relative z-10 w-full max-w-[470px] mx-auto px-4 pt-16 pb-28 opacity-0 translate-y-5 transition-all duration-700">
+
+    <!-- ==================== SECTION 1: INVITATION (HERO & ELDERS) ==================== -->
+    <section id="sec-invitation" class="scroll-mt-6 mb-6">
+      <!-- Hero Card: Bismillah, Personalized Welcome & Couple Crest -->
+      <div class="editorial-card reveal-item rounded-[24px] px-6 py-8 text-center mb-4 overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF6F0] border border-[#C49A52]/55 mb-4">
+          <span class="text-[#C49A52] text-[10px]">✦</span>
+          <span class="font-ui text-[9px] font-semibold tracking-[0.16em] uppercase text-[#0E4D45]">
+            Specially Invited: <span class="guest-name-slot text-[#9A712C]">Honoured Guest</span>
+          </span>
+        </div>
+
+        <div class="font-arabic text-[32px] sm:text-[36px] leading-relaxed text-[#0E4D45] mb-1.5">
+          بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ
+        </div>
+        <p class="text-[15.5px] italic text-[#4C635E] mb-4">
+          In the Name of Allah, The Most Beneficent, The Most Merciful
+        </p>
+
+        <div class="flex items-center justify-center gap-3 w-3/4 mx-auto my-4 text-[#C49A52] text-xs">
+          <span class="ornate-line flex-1"></span>
+          <span>✦</span>
+          <span class="ornate-line flex-1"></span>
+        </div>
+
+        <p class="text-[17.5px] leading-relaxed italic text-[#152925] max-w-[340px] mx-auto">
+          May Allah bless this sacred union with endless love, mercy, barakah, and harmony... (Aameen)
+        </p>
+
+        <!-- Royal Emerald & Gold Crest -->
+        <div class="w-[82px] h-[82px] mx-auto mt-5 mb-2 rounded-full border border-[#C49A52]/80 bg-gradient-to-b from-[#FFFDF9] to-[#F2ECE0] flex items-center justify-center shadow-[0_8px_22px_rgba(196,154,82,0.22)]">
+          <div class="w-[68px] h-[68px] rounded-full border border-dashed border-[#0E4D45]/45 flex items-center justify-center">
+            <span class="font-serif-ed text-[25px] font-semibold tracking-wider text-[#0E4D45]">A&amp;Z</span>
+          </div>
+        </div>
+
+        <div class="font-script text-[44px] text-[#0E4D45] leading-tight mt-2">Ayaan &amp; Zoya</div>
+        <div class="font-ui text-[10px] font-semibold tracking-[0.22em] uppercase text-[#C49A52] mt-1">
+          17 – 19 December 2026 · Jaipur
+        </div>
+      </div>
+
+      <!-- Cordial Invitation Card (Elders & Hosts) -->
+      <div class="editorial-card editorial-card-tint reveal-item rounded-[24px] px-6 py-8 text-center overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="font-ui text-[10px] font-semibold tracking-[0.26em] uppercase text-[#C49A52] mb-3.5">
+          Cordial Invitation
+        </div>
+
+        <p class="text-[15px] italic text-[#4C635E] mb-1">With the heavenly blessings of</p>
+        <div class="text-[20px] font-semibold text-[#0E4D45] leading-snug">
+          Late Haji Abdul Rahim Khan
+        </div>
+
+        <div class="flex items-center justify-center gap-3 w-2/3 mx-auto my-4 text-[#C49A52] text-xs">
+          <span class="ornate-line flex-1"></span>
+          <span>✦</span>
+          <span class="ornate-line flex-1"></span>
+        </div>
+
+        <div class="text-[22px] font-semibold text-[#152925] leading-snug">
+          Haji Tariq Ahmed Khan
+        </div>
+
+        <div class="flex items-center justify-center gap-3.5 w-1/2 mx-auto my-2.5">
+          <span class="ornate-line flex-1"></span>
+          <span class="font-serif-ed italic text-[24px] leading-none text-[#C49A52]">&amp;</span>
+          <span class="ornate-line flex-1"></span>
+        </div>
+
+        <div class="text-[22px] font-semibold text-[#152925] leading-snug">
+          Mrs. Farida Khan
+        </div>
+
+        <p class="text-[17px] leading-relaxed text-[#4C635E] mt-4">
+          Request the honour of your gracious presence &amp; heartfelt duas at the wedding celebrations of their beloved son
+        </p>
+
+        <div class="mt-4 pt-4 border-t border-[#C49A52]/25">
+          <div class="font-script text-[40px] text-[#0E4D45] leading-tight">Ayaan</div>
+          <div class="text-[14px] italic text-[#4C635E]">(S/o. Mrs. Farida &amp; Haji Tariq Ahmed Khan)</div>
+          <div class="flex items-center justify-center gap-3 w-1/2 mx-auto my-2 font-script text-[26px] text-[#C49A52]">
+            <span class="ornate-line flex-1"></span>
+            <span>weds</span>
+            <span class="ornate-line flex-1"></span>
+          </div>
+          <div class="font-script text-[40px] text-[#0E4D45] leading-tight">Zoya</div>
+          <div class="text-[14px] italic text-[#4C635E]">(D/o. Mrs. Shabnam &amp; Mr. Imran Siddiqui)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: EVENTS (3 ROYAL GATHERINGS) ==================== -->
+    <section id="sec-events" class="scroll-mt-6 mb-6">
+      <div class="text-center my-7 reveal-item">
+        <div class="font-ui text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C49A52]">
+          ✦ The Celebrations ✦
+        </div>
+        <h2 class="text-[33px] font-medium text-[#0E4D45] mt-1 tracking-wide">Wedding Itinerary</h2>
+        <p class="text-[15.5px] italic text-[#4C635E] mt-1">
+          Three joyous evenings in the Pink City, Insha Allah
+        </p>
+      </div>
+
+      <!-- EVENT 01: MEHNDI & QAWALI EVENING -->
+      <article class="editorial-card reveal-item rounded-[24px] px-5 sm:px-6 py-7 text-center mb-5 overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0E4D45]/10 border border-[#0E4D45]/25 font-ui text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#0E4D45] mb-3">
+          ✦ Event 01 · 17 December 2026
+        </div>
+        <h3 class="text-[30px] font-semibold text-[#0E4D45] mb-2">Mehndi &amp; Qawali Evening</h3>
+        <p class="text-[15px] italic text-[#4C635E] mb-4">An intimate twilight of henna, soulful qawali &amp; heritage hospitality</p>
+
+        <div class="rounded-2xl bg-[#FFFDF9]/80 border border-[#C49A52]/35 px-4 py-3.5 text-left mb-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">Thursday, 17th December 2026</div>
+              <div class="text-[15px] text-[#4C635E]">6:30 p.m. Onwards</div>
+            </div>
+          </div>
+          <div class="border-t border-dashed border-[#C49A52]/35 pt-3 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">The Heritage Courtyard</div>
+              <div class="text-[15px] text-[#4C635E]">Civil Lines, Jaipur</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dress Code Swatches -->
+        <div class="rounded-xl bg-[#FAF6F0]/80 border border-[#C49A52]/30 px-3 py-3 mb-4">
+          <div class="font-ui text-[9px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-2">Suggested Dress Palette</div>
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" onclick="showToast('Dress Code: Soft Sage Green')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/40 group-active:scale-90 transition-transform" style="background:#8FA68E;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Sage</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Pistachio Mist')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/40 group-active:scale-90 transition-transform" style="background:#C8D6B9;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Pistachio</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Burnished Antique Gold')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/40 group-active:scale-90 transition-transform" style="background:#C49A52;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Antique Gold</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan" target="_blank" rel="noopener" class="btn-emerald w-full py-3.5 px-4 rounded-xl font-ui text-[10.5px] font-semibold tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Get Directions
+        </a>
+        <div class="grid grid-cols-[1fr_1fr_44px] gap-2 mt-2.5">
+          <button type="button" onclick="downloadICS('mehndi')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Add to Calendar
+          </button>
+          <button type="button" onclick="copyText('The Heritage Courtyard, Civil Lines, Jaipur')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Address
+          </button>
+          <button type="button" aria-label="Show QR Code" onclick="openQR('The Heritage Courtyard', 'Civil Lines, Jaipur', 'https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan')" class="py-2.5 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] inline-flex items-center justify-center active:scale-95 transition-transform">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- EVENT 02: NIKAH CEREMONY -->
+      <article class="editorial-card editorial-card-tint reveal-item rounded-[24px] px-5 sm:px-6 py-7 text-center mb-5 overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C49A52]/15 border border-[#C49A52]/50 font-ui text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#0E4D45] mb-3">
+          ✦ Event 02 · 18 December 2026
+        </div>
+        <h3 class="text-[31px] font-semibold text-[#0E4D45] mb-1.5">Nikah Ceremony</h3>
+        <div class="font-ui text-[9.5px] font-semibold tracking-[0.24em] uppercase text-[#C49A52] mb-4">:: Insha Allah ::</div>
+
+        <div class="rounded-2xl bg-[#FFFDF9]/85 border border-[#C49A52]/40 px-4 py-3.5 text-left mb-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">Friday, 18th December 2026</div>
+              <div class="text-[15px] text-[#4C635E]">7:30 p.m. · Followed by Dinner</div>
+            </div>
+          </div>
+          <div class="border-t border-dashed border-[#C49A52]/35 pt-3 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">Royal Orchid Lawn</div>
+              <div class="text-[15px] text-[#4C635E]">Tonk Road, Jaipur</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dress Code Swatches -->
+        <div class="rounded-xl bg-[#FAF6F0]/85 border border-[#C49A52]/35 px-3 py-3 mb-4">
+          <div class="font-ui text-[9px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-2">Suggested Dress Palette</div>
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" onclick="showToast('Dress Code: Warm Ivory Silk')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#FAF6F0;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Ivory</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Royal Emerald Teal')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#0E4D45;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Emerald</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Antique Gold')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#C49A52;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Gold</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan" target="_blank" rel="noopener" class="btn-emerald w-full py-3.5 px-4 rounded-xl font-ui text-[10.5px] font-semibold tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Get Directions
+        </a>
+        <div class="grid grid-cols-[1fr_1fr_44px] gap-2 mt-2.5">
+          <button type="button" onclick="downloadICS('nikah')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Add to Calendar
+          </button>
+          <button type="button" onclick="copyText('Royal Orchid Lawn, Tonk Road, Jaipur')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Address
+          </button>
+          <button type="button" aria-label="Show QR Code" onclick="openQR('Royal Orchid Lawn', 'Tonk Road, Jaipur', 'https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan')" class="py-2.5 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] inline-flex items-center justify-center active:scale-95 transition-transform">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- EVENT 03: WALIMA RECEPTION -->
+      <article class="editorial-card reveal-item rounded-[24px] px-5 sm:px-6 py-7 text-center overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C48B7E]/15 border border-[#C48B7E]/45 font-ui text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#0E4D45] mb-3">
+          ✦ Event 03 · 19 December 2026
+        </div>
+        <h3 class="text-[31px] font-semibold text-[#0E4D45] mb-2">Walima Reception</h3>
+        <p class="text-[15px] italic text-[#4C635E] mb-4">A grand banquet celebrating the newlyweds with family &amp; friends</p>
+
+        <div class="rounded-2xl bg-[#FFFDF9]/85 border border-[#C49A52]/35 px-4 py-3.5 text-left mb-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">Saturday, 19th December 2026</div>
+              <div class="text-[15px] text-[#4C635E]">8:00 p.m. Onwards</div>
+            </div>
+          </div>
+          <div class="border-t border-dashed border-[#C49A52]/35 pt-3 flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-[#0E4D45]/10 text-[#0E4D45] flex items-center justify-center shrink-0 mt-0.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="text-[17px] font-semibold text-[#152925] leading-snug">The Grand Darbar Ballroom</div>
+              <div class="text-[15px] text-[#4C635E]">Royal Orchid, Tonk Road, Jaipur</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dress Code Swatches -->
+        <div class="rounded-xl bg-[#FAF6F0]/85 border border-[#C49A52]/30 px-3 py-3 mb-4">
+          <div class="font-ui text-[9px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-2">Suggested Dress Palette</div>
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" onclick="showToast('Dress Code: Warm Champagne')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#E7D7BE;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Champagne</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Soft Rose-Clay')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#C48B7E;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Rose-Clay</span>
+            </button>
+            <button type="button" onclick="showToast('Dress Code: Deep Heritage Teal')" class="flex flex-col items-center gap-1 group">
+              <span class="w-7 h-7 rounded-full border-2 border-white shadow-md ring-1 ring-[#C49A52]/50 group-active:scale-90 transition-transform" style="background:#14544C;"></span>
+              <span class="font-ui text-[8.5px] text-[#4C635E]">Deep Teal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stacked Welcoming List (Strictly One Name Per Line) -->
+        <div class="rounded-2xl bg-[#FFFDF9]/80 border border-[#C49A52]/35 px-4 py-4 mb-4 text-center">
+          <div class="font-ui text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-2.5">
+            :: Awaiting To Welcome You ::
+          </div>
+          <ul class="flex flex-col items-center gap-1.5 text-[16.5px] font-medium text-[#152925]">
+            <li>Rehan Ahmed Khan</li>
+            <li>Sameer Ahmed Khan</li>
+            <li>Danish Siddiqui</li>
+          </ul>
+          <div class="w-12 h-px bg-[#C49A52]/60 mx-auto my-2.5"></div>
+          <div class="text-[15px] italic text-[#4C635E]">Nearest &amp; Dearest</div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan" target="_blank" rel="noopener" class="btn-emerald w-full py-3.5 px-4 rounded-xl font-ui text-[10.5px] font-semibold tracking-[0.16em] uppercase inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Get Directions
+        </a>
+        <div class="grid grid-cols-[1fr_1fr_44px] gap-2 mt-2.5">
+          <button type="button" onclick="downloadICS('walima')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Add to Calendar
+          </button>
+          <button type="button" onclick="copyText('The Grand Darbar Ballroom, Royal Orchid, Tonk Road, Jaipur')" class="py-2.5 px-2 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Address
+          </button>
+          <button type="button" aria-label="Show QR Code" onclick="openQR('The Grand Darbar Ballroom', 'Royal Orchid, Tonk Road, Jaipur', 'https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan')" class="py-2.5 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] inline-flex items-center justify-center active:scale-95 transition-transform">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SECTION 3: VENUES & GUEST ESSENTIALS ==================== -->
+    <section id="sec-venues" class="scroll-mt-6 mb-6">
+      <div class="text-center my-7 reveal-item">
+        <div class="font-ui text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C49A52]">
+          ✦ Navigation &amp; Hospitality ✦
+        </div>
+        <h2 class="text-[33px] font-medium text-[#0E4D45] mt-1 tracking-wide">The Venues</h2>
+        <p class="text-[15.5px] italic text-[#4C635E] mt-1">
+          One-tap GPS directions and scannable QR passes
+        </p>
+      </div>
+
+      <!-- Venue 1: The Heritage Courtyard -->
+      <div class="editorial-card reveal-item rounded-[24px] p-5 mb-4 overflow-hidden">
+        <div class="relative h-[160px] rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#F3EFE6] mb-4">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="none" class="w-full h-full block">
+            <rect width="400" height="170" fill="#F3EFE6" />
+            <g stroke="#E2DACB" stroke-width="1">
+              <line x1="0" y1="34" x2="400" y2="34"/><line x1="0" y1="68" x2="400" y2="68"/>
+              <line x1="0" y1="102" x2="400" y2="102"/><line x1="0" y1="136" x2="400" y2="136"/>
+              <line x1="80" y1="0" x2="80" y2="170"/><line x1="160" y1="0" x2="160" y2="170"/>
+              <line x1="240" y1="0" x2="240" y2="170"/><line x1="320" y1="0" x2="320" y2="170"/>
+            </g>
+            <rect x="44" y="20" width="52" height="30" rx="5" fill="#E3EAE4" />
+            <rect x="276" y="106" width="64" height="34" rx="5" fill="#E3EAE4" />
+            <path d="M-10 112 Q 130 132, 220 74 T 410 52" fill="none" stroke="#9AB5AA" stroke-width="6" stroke-linecap="round"/>
+            <path d="M90 -10 L 254 180" fill="none" stroke="#D6B16A" stroke-width="3.5"/>
+          </svg>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[56%] flex flex-col items-center gap-1.5">
+            <div class="w-9 h-9 rounded-full bg-[#0E4D45] border-2 border-[#D6B16A] text-[#FAF6F0] flex items-center justify-center shadow-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="px-3 py-1 rounded-full bg-[#FFFDF9]/95 border border-[#C49A52]/60 font-ui text-[10px] font-semibold text-[#0E4D45] whitespace-nowrap shadow-sm">
+              The Heritage Courtyard
+            </div>
+          </div>
+          <div class="absolute bottom-2 right-2.5 px-2.5 py-0.5 rounded-md bg-[#FFFDF9]/90 font-ui text-[9px] text-[#4C635E]">
+            Jaipur, Rajasthan
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 text-left mb-4">
+          <div>
+            <div class="font-ui text-[9px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-1">
+              Mehndi &amp; Qawali · 17 Dec
+            </div>
+            <div class="text-[21px] font-semibold text-[#152925] leading-tight">The Heritage Courtyard</div>
+            <div class="text-[15px] text-[#4C635E] mt-0.5">Civil Lines, Jaipur</div>
+          </div>
+          <button type="button" onclick="openQR('The Heritage Courtyard', 'Civil Lines, Jaipur', 'https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan')" class="w-[74px] h-[74px] p-1.5 rounded-xl bg-white border border-[#C49A52]/50 shrink-0 cursor-pointer" aria-label="QR Code for The Heritage Courtyard">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=0E4D45&bgcolor=ffffff&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DCivil%2BLines%2BJaipur%2BRajasthan"
+              alt="QR Code for The Heritage Courtyard"
+              class="w-full h-full block rounded"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/150x150/ffffff/0E4D45?text=MAP+QR'"
+            />
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan" target="_blank" rel="noopener" class="btn-emerald py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold tracking-[0.12em] uppercase inline-flex items-center justify-center active:scale-95 transition-transform">
+            Open in Maps
+          </a>
+          <button type="button" onclick="copyText('The Heritage Courtyard, Civil Lines, Jaipur')" class="py-2.5 px-3 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center active:scale-95 transition-transform">
+            Copy Address
+          </button>
+        </div>
+      </div>
+
+      <!-- Venue 2: Royal Orchid Lawn -->
+      <div class="editorial-card editorial-card-tint reveal-item rounded-[24px] p-5 mb-5 overflow-hidden">
+        <div class="relative h-[160px] rounded-2xl overflow-hidden border border-[#C49A52]/40 bg-[#F0EFEA] mb-4">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="none" class="w-full h-full block">
+            <rect width="400" height="170" fill="#F0EFEA" />
+            <g stroke="#DFDDD5" stroke-width="1">
+              <line x1="0" y1="34" x2="400" y2="34"/><line x1="0" y1="68" x2="400" y2="68"/>
+              <line x1="0" y1="102" x2="400" y2="102"/><line x1="0" y1="136" x2="400" y2="136"/>
+              <line x1="80" y1="0" x2="80" y2="170"/><line x1="160" y1="0" x2="160" y2="170"/>
+              <line x1="240" y1="0" x2="240" y2="170"/><line x1="320" y1="0" x2="320" y2="170"/>
+            </g>
+            <rect x="268" y="20" width="58" height="32" rx="5" fill="#DFE8E3" />
+            <rect x="52" y="106" width="66" height="34" rx="5" fill="#DFE8E3" />
+            <path d="M-10 62 Q 160 40, 230 98 T 410 112" fill="none" stroke="#9AB5AA" stroke-width="6" stroke-linecap="round"/>
+            <path d="M292 -10 L 142 180" fill="none" stroke="#D6B16A" stroke-width="3.5"/>
+          </svg>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[56%] flex flex-col items-center gap-1.5">
+            <div class="w-9 h-9 rounded-full bg-[#0E4D45] border-2 border-[#D6B16A] text-[#FAF6F0] flex items-center justify-center shadow-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="px-3 py-1 rounded-full bg-[#FFFDF9]/95 border border-[#C49A52]/60 font-ui text-[10px] font-semibold text-[#0E4D45] whitespace-nowrap shadow-sm">
+              Royal Orchid Lawn &amp; Ballroom
+            </div>
+          </div>
+          <div class="absolute bottom-2 right-2.5 px-2.5 py-0.5 rounded-md bg-[#FFFDF9]/90 font-ui text-[9px] text-[#4C635E]">
+            Jaipur, Rajasthan
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 text-left mb-4">
+          <div>
+            <div class="font-ui text-[9px] font-semibold tracking-[0.2em] uppercase text-[#C49A52] mb-1">
+              Nikah &amp; Walima · 18–19 Dec
+            </div>
+            <div class="text-[21px] font-semibold text-[#152925] leading-tight">Royal Orchid Lawn</div>
+            <div class="text-[15px] text-[#4C635E] mt-0.5">Tonk Road, Jaipur</div>
+          </div>
+          <button type="button" onclick="openQR('Royal Orchid Lawn', 'Tonk Road, Jaipur', 'https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan')" class="w-[74px] h-[74px] p-1.5 rounded-xl bg-white border border-[#C49A52]/50 shrink-0 cursor-pointer" aria-label="QR Code for Royal Orchid Lawn">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=0E4D45&bgcolor=ffffff&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DTonk%2BRoad%2BJaipur%2BRajasthan"
+              alt="QR Code for Royal Orchid Lawn"
+              class="w-full h-full block rounded"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/150x150/ffffff/0E4D45?text=MAP+QR'"
+            />
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Tonk+Road+Jaipur+Rajasthan" target="_blank" rel="noopener" class="btn-emerald py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold tracking-[0.12em] uppercase inline-flex items-center justify-center active:scale-95 transition-transform">
+            Open in Maps
+          </a>
+          <button type="button" onclick="copyText('Royal Orchid Lawn, Tonk Road, Jaipur')" class="py-2.5 px-3 rounded-xl border border-[#0E4D45]/30 bg-[#FFFDF9]/90 text-[#0E4D45] font-ui text-[10px] font-medium inline-flex items-center justify-center active:scale-95 transition-transform">
+            Copy Address
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Guest Essentials Accordion -->
+      <div class="editorial-card reveal-item rounded-[24px] p-5 text-left overflow-hidden">
+        <div class="text-center mb-4">
+          <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52]">✦ Guest Essentials ✦</div>
+          <h3 class="text-[24px] font-semibold text-[#0E4D45] mt-0.5">Helpful Details</h3>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="acc-item open rounded-xl border border-[#C49A52]/35 bg-[#FFFDF9]/85">
+            <button type="button" class="acc-trigger w-full px-4 py-3 flex items-center justify-between text-left">
+              <span class="font-ui text-[11px] font-semibold tracking-wide text-[#0E4D45]">✈ Travel &amp; Airport</span>
+              <svg class="acc-chevron w-4 h-4 text-[#C49A52] transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-body">
+              <p class="px-4 pb-3.5 text-[15px] leading-relaxed text-[#4C635E]">
+                <strong>Jaipur International Airport (JAI)</strong> is approximately <strong>20 minutes</strong> from both venues. Complimentary family shuttle assistance is available on prior request via our hospitality desk.
+              </p>
+            </div>
+          </div>
+
+          <div class="acc-item rounded-xl border border-[#C49A52]/35 bg-[#FFFDF9]/85">
+            <button type="button" class="acc-trigger w-full px-4 py-3 flex items-center justify-between text-left">
+              <span class="font-ui text-[11px] font-semibold tracking-wide text-[#0E4D45]">🚘 Valet &amp; Entry Gate</span>
+              <svg class="acc-chevron w-4 h-4 text-[#C49A52] transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-body">
+              <p class="px-4 pb-3.5 text-[15px] leading-relaxed text-[#4C635E]">
+                <strong>Complimentary Valet Parking</strong> is arranged at <strong>Gate 1</strong> for all three functions. Dedicated golf-cart drop-off is available for elders right up to the main pavilion.
+              </p>
+            </div>
+          </div>
+
+          <div class="acc-item rounded-xl border border-[#C49A52]/35 bg-[#FFFDF9]/85">
+            <button type="button" class="acc-trigger w-full px-4 py-3 flex items-center justify-between text-left">
+              <span class="font-ui text-[11px] font-semibold tracking-wide text-[#0E4D45]">✨ Hospitality &amp; Dress Guidance</span>
+              <svg class="acc-chevron w-4 h-4 text-[#C49A52] transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="acc-body">
+              <p class="px-4 pb-3.5 text-[15px] leading-relaxed text-[#4C635E]">
+                Jaipur evenings in December are pleasantly crisp (12°C–16°C). We recommend pairing your festive traditional attire with an embroidered shawl or light jacket.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: RSVP, DUA WALL, COUNTDOWN & KEEPSAKE ==================== -->
+    <section id="sec-rsvp" class="scroll-mt-6">
+      <!-- Live Countdown (18 Dec 2026, 7:30 PM IST) -->
+      <div class="text-center my-6 reveal-item">
+        <div class="font-ui text-[10px] font-semibold tracking-[0.22em] uppercase text-[#C49A52]">
+          ✦ Counting Down To The Nikah ✦
+        </div>
+        <div class="grid grid-cols-4 gap-2.5 mt-4">
+          <div class="rounded-2xl bg-[#FFFDF9]/90 backdrop-blur border border-[#C49A52]/40 py-3.5 px-1.5 shadow-sm">
+            <div id="cd-days" class="text-[28px] font-semibold text-[#0E4D45] leading-none">00</div>
+            <div class="font-ui text-[8.5px] font-semibold tracking-[0.14em] uppercase text-[#4C635E] mt-1.5">Days</div>
+          </div>
+          <div class="rounded-2xl bg-[#FFFDF9]/90 backdrop-blur border border-[#C49A52]/40 py-3.5 px-1.5 shadow-sm">
+            <div id="cd-hours" class="text-[28px] font-semibold text-[#0E4D45] leading-none">00</div>
+            <div class="font-ui text-[8.5px] font-semibold tracking-[0.14em] uppercase text-[#4C635E] mt-1.5">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-[#FFFDF9]/90 backdrop-blur border border-[#C49A52]/40 py-3.5 px-1.5 shadow-sm">
+            <div id="cd-mins" class="text-[28px] font-semibold text-[#0E4D45] leading-none">00</div>
+            <div class="font-ui text-[8.5px] font-semibold tracking-[0.14em] uppercase text-[#4C635E] mt-1.5">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-[#FFFDF9]/90 backdrop-blur border border-[#C49A52]/40 py-3.5 px-1.5 shadow-sm">
+            <div id="cd-secs" class="text-[28px] font-semibold text-[#0E4D45] leading-none">00</div>
+            <div class="font-ui text-[8.5px] font-semibold tracking-[0.14em] uppercase text-[#4C635E] mt-1.5">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE RSVP FORM -->
+      <div class="editorial-card editorial-card-tint reveal-item rounded-[24px] px-5 sm:px-6 py-7 text-left mb-5 overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="text-center mb-5">
+          <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52]">✦ Kindly Respond ✦</div>
+          <h3 class="text-[30px] font-semibold text-[#0E4D45] mt-0.5">Interactive R.S.V.P.</h3>
+          <p class="text-[14.5px] italic text-[#4C635E]">Let us prepare a warm welcome for you</p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <!-- Attending Toggle -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="rsvp-yes" class="rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider btn-emerald transition-all">
+              ✓ Joyfully Attending
+            </button>
+            <button type="button" id="rsvp-no" class="rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider border border-[#0E4D45]/30 bg-[#FFFDF9] text-[#4C635E] transition-all">
+              Unable to Attend
+            </button>
+          </div>
+
+          <!-- Guest Name -->
+          <div>
+            <label for="rsvp-name" class="block font-ui text-[9.5px] font-semibold uppercase tracking-wider text-[#0E4D45] mb-1">Your Name / Family</label>
+            <input id="rsvp-name" type="text" required placeholder="e.g., Farhan & Family" class="w-full rounded-xl border border-[#C49A52]/45 bg-[#FFFDF9] px-3.5 py-2.5 font-ui text-[12px] text-[#152925] focus:outline-none focus:border-[#0E4D45]" />
+          </div>
+
+          <!-- Guest Count (1-5) -->
+          <div>
+            <span class="block font-ui text-[9.5px] font-semibold uppercase tracking-wider text-[#0E4D45] mb-1.5">Number of Guests</span>
+            <div class="grid grid-cols-5 gap-1.5" id="guest-count-group">
+              <button type="button" data-count="1" class="cnt-btn py-2 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] font-ui text-[11px] font-semibold text-[#0E4D45]">1</button>
+              <button type="button" data-count="2" class="cnt-btn py-2 rounded-lg btn-emerald font-ui text-[11px] font-semibold">2</button>
+              <button type="button" data-count="3" class="cnt-btn py-2 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] font-ui text-[11px] font-semibold text-[#0E4D45]">3</button>
+              <button type="button" data-count="4" class="cnt-btn py-2 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] font-ui text-[11px] font-semibold text-[#0E4D45]">4</button>
+              <button type="button" data-count="5" class="cnt-btn py-2 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] font-ui text-[11px] font-semibold text-[#0E4D45]">5+</button>
+            </div>
+          </div>
+
+          <!-- Event Selection Pills -->
+          <div>
+            <span class="block font-ui text-[9.5px] font-semibold uppercase tracking-wider text-[#0E4D45] mb-1.5">Events Attending</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-ev="Mehndi" class="ev-toggle active py-2 px-1 rounded-lg bg-[#0E4D45] text-[#FAF6F0] font-ui text-[9.5px] font-semibold">✓ Mehndi</button>
+              <button type="button" data-ev="Nikah" class="ev-toggle active py-2 px-1 rounded-lg bg-[#0E4D45] text-[#FAF6F0] font-ui text-[9.5px] font-semibold">✓ Nikah</button>
+              <button type="button" data-ev="Walima" class="ev-toggle active py-2 px-1 rounded-lg bg-[#0E4D45] text-[#FAF6F0] font-ui text-[9.5px] font-semibold">✓ Walima</button>
+            </div>
+          </div>
+
+          <!-- Short Note -->
+          <div>
+            <label for="rsvp-note" class="block font-ui text-[9.5px] font-semibold uppercase tracking-wider text-[#0E4D45] mb-1">Optional Note</label>
+            <input id="rsvp-note" type="text" placeholder="Looking forward to celebrating with you!" class="w-full rounded-xl border border-[#C49A52]/45 bg-[#FFFDF9] px-3.5 py-2.5 font-ui text-[12px] text-[#152925] focus:outline-none focus:border-[#0E4D45]" />
+          </div>
+
+          <button type="submit" id="confirm-rsvp-btn" class="btn-emerald w-full py-3.5 rounded-xl font-ui text-[11px] font-semibold tracking-[0.18em] uppercase active:scale-[0.98] transition-transform">
+            ✦ Confirm R.S.V.P. ✦
+          </button>
+        </form>
+
+        <!-- Confirmed State Panel -->
+        <div id="rsvp-confirmed" class="hidden text-center py-3 space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-full bg-[#0E4D45] text-[#D6B16A] flex items-center justify-center text-xl shadow-md">✓</div>
+          <div class="text-[22px] font-semibold text-[#0E4D45]">R.S.V.P. Confirmed!</div>
+          <p id="rsvp-summary-text" class="text-[15px] text-[#4C635E] leading-relaxed"></p>
+          <a id="rsvp-wa-btn" href="#" target="_blank" rel="noopener" class="btn-gold-glow w-full py-3 px-4 rounded-xl font-ui text-[10.5px] font-bold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2">
+            Send R.S.V.P. on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE DUA & WISHES WALL -->
+      <div class="editorial-card reveal-item rounded-[24px] px-5 sm:px-6 py-7 text-center mb-5 overflow-hidden">
+        <span class="corner-accent ca-tl"></span>
+        <span class="corner-accent ca-tr"></span>
+        <span class="corner-accent ca-bl"></span>
+        <span class="corner-accent ca-br"></span>
+
+        <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52] mb-1">✦ Blessings &amp; Duas ✦</div>
+        <h3 class="text-[30px] font-semibold text-[#0E4D45] mb-2">Dua &amp; Wishes Wall</h3>
+        <p class="text-[15px] italic text-[#4C635E] mb-4">Tap to send a heartfelt dua for Ayaan &amp; Zoya</p>
+
+        <button id="send-dua-btn" type="button" class="btn-gold-glow px-6 py-3 rounded-full font-ui text-[11px] font-bold tracking-[0.16em] uppercase active:scale-95 transition-transform">
+          ✦ Send Dua (Aameen) ✦
+        </button>
+        <div class="font-ui text-[10.5px] font-semibold text-[#0E4D45] mt-2.5">
+          <span id="dua-count">128</span> Duas &amp; Blessings Sent
+        </div>
+
+        <!-- Pre-filled Wishes Wall -->
+        <div id="wishes-list" class="mt-5 space-y-2.5 text-left max-h-[240px] overflow-y-auto pr-1">
+          <div class="rounded-xl bg-[#FFFDF9]/90 border border-[#C49A52]/30 p-3.5">
+            <p class="text-[15.5px] italic text-[#152925] leading-snug">“Barakallahu lakuma wa baraka alaikuma! Wishing Ayaan &amp; Zoya a lifetime of serenity and joy.”</p>
+            <div class="font-ui text-[9.5px] font-semibold text-[#0E4D45] mt-1.5">— Dr. Salman &amp; Family</div>
+          </div>
+          <div class="rounded-xl bg-[#FFFDF9]/90 border border-[#C49A52]/30 p-3.5">
+            <p class="text-[15.5px] italic text-[#152925] leading-snug">“Masha Allah, such a beautiful beginning. May Allah fill your home with barakah and laughter.”</p>
+            <div class="font-ui text-[9.5px] font-semibold text-[#0E4D45] mt-1.5">— Aisha &amp; Zainab</div>
+          </div>
+          <div class="rounded-xl bg-[#FFFDF9]/90 border border-[#C49A52]/30 p-3.5">
+            <p class="text-[15.5px] italic text-[#152925] leading-snug">“Cannot wait for the Jaipur celebrations! Sending lots of duas to both families.”</p>
+            <div class="font-ui text-[9.5px] font-semibold text-[#0E4D45] mt-1.5">— Kabir &amp; Mehek</div>
+          </div>
+        </div>
+
+        <!-- Post New Wish Mini Form -->
+        <form id="wish-form" class="mt-4 pt-4 border-t border-[#C49A52]/25 space-y-2 text-left">
+          <input id="wish-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-[#C49A52]/40 bg-[#FFFDF9] px-3 py-2 font-ui text-[11.5px] text-[#152925] focus:outline-none focus:border-[#0E4D45]" />
+          <div class="flex gap-2">
+            <input id="wish-msg" type="text" required placeholder="Write a dua or blessing..." class="flex-1 rounded-xl border border-[#C49A52]/40 bg-[#FFFDF9] px-3 py-2 font-ui text-[11.5px] text-[#152925] focus:outline-none focus:border-[#0E4D45]" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-emerald font-ui text-[10px] font-semibold uppercase tracking-wider shrink-0">Post</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- HOSPITALITY DESK / R.S.V.P. CONTACTS -->
+      <div class="editorial-card editorial-card-tint reveal-item rounded-[24px] px-6 py-6 text-center mb-5 overflow-hidden">
+        <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52] mb-2">✦ Hospitality Desk ✦</div>
+        <div class="font-ui text-[12px] font-semibold tracking-[0.14em] uppercase text-[#0E4D45]">Khan Family Hospitality Desk</div>
+        <div class="text-[15px] text-[#4C635E] mb-4">Civil Lines, Jaipur, Rajasthan</div>
+
+        <div class="flex flex-col gap-2">
+          <a href="tel:+919829000101" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FFFDF9]/90 border border-[#C49A52]/35 text-[#152925] text-[16px] font-medium">
+            <span>Tariq Khan</span>
+            <span class="font-ui text-[11.5px] font-semibold text-[#0E4D45]">+91 98290 00101</span>
+          </a>
+          <a href="tel:+919829000102" class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FFFDF9]/90 border border-[#C49A52]/35 text-[#152925] text-[16px] font-medium">
+            <span>Rehan Khan</span>
+            <span class="font-ui text-[11.5px] font-semibold text-[#0E4D45]">+91 98290 00102</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- SHARE (WITH PERSONALIZE TOOL) & VIP KEEPSAKE PASS BUTTONS -->
+      <div class="flex flex-col gap-2.5 mb-5 reveal-item">
+        <button id="open-share-btn" type="button" class="btn-emerald w-full py-3.5 px-5 rounded-xl font-ui text-[11px] font-semibold tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share &amp; Personalize Link
+        </button>
+        <button id="keepsake-btn" type="button" class="w-full py-3.5 px-5 rounded-xl border border-[#C49A52]/65 bg-[#FFFDF9]/92 text-[#0E4D45] font-ui text-[11px] font-semibold tracking-[0.18em] uppercase active:scale-[0.98] transition-transform">
+          ✦ Open Digital VIP Keepsake Pass ✦
+        </button>
+      </div>
+
+      <!-- FOOTER WATERMARK -->
+      <div class="editorial-card reveal-item rounded-[22px] px-5 py-5 text-center overflow-hidden">
+        <div class="text-[16.5px] font-semibold text-[#0E4D45]">
+          17 – 19 December 2026 · Jaipur, Rajasthan
+        </div>
+        <div class="flex items-center justify-center gap-3 w-1/2 mx-auto my-2 text-[#C49A52] text-xs">
+          <span class="ornate-line flex-1"></span>
+          <span>✦</span>
+          <span class="ornate-line flex-1"></span>
+        </div>
+        <div class="font-ui text-[10px] font-medium tracking-[0.14em] uppercase text-[#4C635E]">
+          Interactive Wedding WebApp Sample · Crafted by <strong class="text-[#0E4D45]">Digi-invite.io</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FLOATING BOTTOM NAVIGATION PILL
+       ========================================================================= -->
+  <nav id="bottom-nav" aria-label="Invitation Sections" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 translate-y-5 w-[min(92vw,425px)] z-[65] bg-[#FFFDF9]/92 backdrop-blur-lg border border-[#C49A52]/50 rounded-full p-1.5 grid grid-cols-4 gap-1 shadow-[0_12px_32px_rgba(14,77,69,0.14)] opacity-0 pointer-events-none transition-all duration-500">
+    <button type="button" data-target="sec-invitation" class="nav-tab active rounded-full py-2 px-1 font-ui text-[10px] font-medium text-[#4C635E] transition-all">Invitation</button>
+    <button type="button" data-target="sec-events" class="nav-tab rounded-full py-2 px-1 font-ui text-[10px] font-medium text-[#4C635E] transition-all">Events</button>
+    <button type="button" data-target="sec-venues" class="nav-tab rounded-full py-2 px-1 font-ui text-[10px] font-medium text-[#4C635E] transition-all">Venues</button>
+    <button type="button" data-target="sec-rsvp" class="nav-tab rounded-full py-2 px-1 font-ui text-[10px] font-medium text-[#4C635E] transition-all">RSVP &amp; Dua</button>
+  </nav>
+
+  <!-- =========================================================================
+       MODAL 1: PERSONALIZE LINK & SHARE MODAL
+       ========================================================================= -->
+  <div id="share-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-[#152925]/50 backdrop-blur-sm">
+    <div class="relative w-[min(92vw,400px)] rounded-[22px] bg-[#FAF6F0] border border-[#C49A52]/65 p-6 text-center shadow-2xl">
+      <button type="button" onclick="closeModal('share-modal')" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full border border-[#C49A52]/50 bg-[#FFFDF9] text-[#0E4D45] text-lg leading-none flex items-center justify-center">&times;</button>
+      <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52] mb-1">✦ VIP Guest Personalization ✦</div>
+      <h3 class="text-[26px] font-semibold text-[#0E4D45] mb-1">Personalize Link for a Guest</h3>
+      <p class="text-[14.5px] italic text-[#4C635E] mb-4">Type any guest's name to generate a custom welcome link</p>
+
+      <input id="custom-guest-input" type="text" placeholder="e.g., Farhan & Family" class="w-full rounded-xl border border-[#C49A52]/55 bg-[#FFFDF9] px-3.5 py-2.5 font-ui text-[12px] text-[#152925] mb-3 focus:outline-none focus:border-[#0E4D45]" />
+
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="copy-custom-link-btn" class="btn-emerald py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider">Copy Guest Link</button>
+        <button type="button" id="preview-custom-name-btn" class="py-2.5 px-3 rounded-xl border border-[#0E4D45]/35 bg-[#FFFDF9] text-[#0E4D45] font-ui text-[10px] font-semibold uppercase tracking-wider">Apply on Screen</button>
+      </div>
+
+      <button type="button" id="wa-share-custom-btn" class="btn-gold-glow w-full py-3 rounded-xl font-ui text-[10.5px] font-bold tracking-[0.14em] uppercase">
+        Share Personalized Invite on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: VENUE QR CODE MODAL
+       ========================================================================= -->
+  <div id="qr-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-[#152925]/50 backdrop-blur-sm">
+    <div class="relative w-[min(92vw,390px)] rounded-[22px] bg-[#FAF6F0] border border-[#C49A52]/65 p-6 text-center shadow-2xl">
+      <button type="button" onclick="closeModal('qr-modal')" aria-label="Close" class="absolute top-3 right-3 w-8 h-8 rounded-full border border-[#C49A52]/50 bg-[#FFFDF9] text-[#0E4D45] text-lg leading-none flex items-center justify-center">&times;</button>
+      <div class="font-ui text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#C49A52] mb-2">✦ Scan For Directions ✦</div>
+      <h3 id="qr-venue-name" class="text-[24px] font-semibold text-[#0E4D45] mb-1"></h3>
+      <p id="qr-venue-addr" class="text-[15px] text-[#4C635E] mb-4"></p>
+      <div class="w-[196px] h-[196px] mx-auto mb-5 p-2.5 bg-white rounded-2xl border border-[#C49A52]/45">
+        <img id="qr-modal-img" src="" alt="Venue Location QR Code" class="w-full h-full block" />
+      </div>
+      <a id="qr-maps-link" href="#" target="_blank" rel="noopener" class="btn-emerald w-full py-3 rounded-xl font-ui text-[10.5px] font-semibold tracking-[0.16em] uppercase inline-flex items-center justify-center">
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: DIGITAL VIP KEEPSAKE PASS (PRINTABLE / SAVEABLE)
+       ========================================================================= -->
+  <div id="keepsake-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-[#152925]/55 backdrop-blur-sm">
+    <div class="relative w-[min(92vw,415px)] max-h-[88vh] overflow-y-auto rounded-[24px] bg-[#FAF6F0] border-2 border-[#C49A52]/70 p-6 text-center shadow-2xl">
+      <button type="button" onclick="closeModal('keepsake-modal')" aria-label="Close" class="no-print absolute top-3 right-3 w-8 h-8 rounded-full border border-[#C49A52]/50 bg-[#FFFDF9] text-[#0E4D45] text-lg leading-none flex items-center justify-center">&times;</button>
+
+      <div class="font-arabic text-[24px] text-[#0E4D45]">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+      <div class="font-ui text-[9px] font-semibold tracking-[0.24em] uppercase text-[#C49A52] mt-1">✦ Digital VIP Keepsake Pass ✦</div>
+      <h3 class="font-script text-[38px] text-[#0E4D45] font-normal leading-tight mt-1">Ayaan &amp; Zoya</h3>
+      <div class="font-ui text-[9.5px] font-semibold text-[#9A712C] uppercase tracking-wider mb-4">
+        Guest: <span class="guest-name-slot">Honoured Guest</span>
+      </div>
+
+      <div class="space-y-2.5 text-left mb-4">
+        <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#C49A52]/40">
+          <div class="font-ui text-[8.5px] font-semibold uppercase tracking-wider text-[#C49A52]">17 Dec · 6:30 p.m.</div>
+          <div class="text-[17px] font-semibold text-[#0E4D45]">Mehndi &amp; Qawali Evening</div>
+          <div class="text-[13.5px] text-[#4C635E]">The Heritage Courtyard, Civil Lines, Jaipur</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#C49A52]/40">
+          <div class="font-ui text-[8.5px] font-semibold uppercase tracking-wider text-[#C49A52]">18 Dec · 7:30 p.m.</div>
+          <div class="text-[17px] font-semibold text-[#0E4D45]">Nikah Ceremony &amp; Dinner</div>
+          <div class="text-[13.5px] text-[#4C635E]">Royal Orchid Lawn, Tonk Road, Jaipur</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#C49A52]/40">
+          <div class="font-ui text-[8.5px] font-semibold uppercase tracking-wider text-[#C49A52]">19 Dec · 8:00 p.m.</div>
+          <div class="text-[17px] font-semibold text-[#0E4D45]">Walima Reception</div>
+          <div class="text-[13.5px] text-[#4C635E]">The Grand Darbar Ballroom, Royal Orchid, Jaipur</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0E4D45]/5 border border-[#0E4D45]/15 mb-4 text-left">
+        <div class="text-[12.5px] text-[#4C635E] leading-snug">
+          <strong class="text-[#0E4D45]">Hospitality Desk:</strong><br/>
+          Tariq Khan: +91 98290 00101<br/>
+          Rehan Khan: +91 98290 00102
+        </div>
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=0E4D45&bgcolor=ffffff&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DTonk%2BRoad%2BJaipur%2BRajasthan"
+          alt="Venue Pass QR"
+          class="w-16 h-16 rounded-lg bg-white p-1 border border-[#C49A52]/45 shrink-0"
+          onerror="this.src='https://placehold.co/120x120/ffffff/0E4D45?text=VIP+QR'"
+        />
+      </div>
+
+      <button type="button" onclick="window.print()" class="no-print btn-emerald w-full py-3 rounded-xl font-ui text-[10.5px] font-semibold tracking-[0.16em] uppercase">
+        Print / Save VIP Pass
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE BOX (NO alert() USED) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-4 z-[180] px-4 py-2.5 rounded-full bg-[#0E4D45] text-[#FAF6F0] border border-[#C49A52]/50 font-ui text-[11px] tracking-wide shadow-xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap"></div>
+
+  <script>
+    /* =========================================================================
+       1. PERSONALIZED GUEST NAME (?guest=Name URL PARAMETER SUPPORT)
+       ========================================================================= */
+    let currentGuestName = 'Honoured Guest';
+    (function initGuestName() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const g = params.get('guest');
+        if (g && g.trim()) {
+          currentGuestName = g.trim().slice(0, 42);
+        }
+      } catch (e) {}
+      applyGuestName(currentGuestName);
+    })();
+
+    function applyGuestName(name) {
+      currentGuestName = name && name.trim() ? name.trim().slice(0, 42) : 'Honoured Guest';
+      document.querySelectorAll('.guest-name-slot').forEach(el => {
+        el.textContent = currentGuestName;
+      });
+      const rsvpInput = document.getElementById('rsvp-name');
+      if (rsvpInput && currentGuestName !== 'Honoured Guest' && !rsvpInput.value) {
+        rsvpInput.value = currentGuestName;
+      }
+    }
+
+    /* =========================================================================
+       2. ORIGINAL D MAJOR SUFI-INSPIRED SANTOOR / OUD-HARP + STRINGS AUDIO
+          Routed through DynamicsCompressorNode + gentle echo delay.
+       ========================================================================= */
+    const RoyalAudio = (() => {
+      let ctx = null, masterGain = null, isPlaying = false, timerId = null, step = 0;
+
+      // D Major serene chord progression (Dmaj7 -> Bm7 -> Gmaj7 -> A7sus4)
+      const chords = [
+        [146.83, 220.00, 277.18, 369.99], // Dmaj7
+        [123.47, 185.00, 220.00, 293.66], // Bm7
+        [196.00, 246.94, 293.66, 369.99], // Gmaj7
+        [110.00, 220.00, 293.66, 329.63]  // A7sus4
+      ];
+
+      // Sufi-inspired Santoor/Chime lead in D Major
+      const melody = [
+        587.33, null, 659.25, 739.99,  880.00, null, 739.99, null,
+        659.25, null, 587.33, 554.37,  587.33, null, 440.00, null,
+        493.88, null, 587.33, 739.99,  659.25, null, 587.33, null,
+        554.37, null, 587.33, 659.25,  587.33, null, null,   null
+      ];
+
+      function init() {
+        if (ctx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, ctx.currentTime);
+        comp.knee.setValueAtTime(18, ctx.currentTime);
+        comp.ratio.setValueAtTime(4, ctx.currentTime);
+
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+
+        const delay = ctx.createDelay(0.6);
+        delay.delayTime.setValueAtTime(0.38, ctx.currentTime);
+        const fb = ctx.createGain();
+        fb.gain.setValueAtTime(0.28, ctx.currentTime);
+        const lpf = ctx.createBiquadFilter();
+        lpf.type = 'lowpass';
+        lpf.frequency.setValueAtTime(2000, ctx.currentTime);
+
+        delay.connect(lpf);
+        lpf.connect(fb);
+        fb.connect(delay);
+        lpf.connect(comp);
+
+        masterGain.connect(comp);
+        masterGain.connect(delay);
+        comp.connect(ctx.destination);
+      }
+
+      function playStrings(notes, now) {
+        notes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          const ftr = ctx.createBiquadFilter();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          ftr.type = 'lowpass';
+          ftr.frequency.setValueAtTime(900, now);
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.07, now + 0.8);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+          osc.connect(ftr); ftr.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + 3.5);
+        });
+      }
+
+      function playSantoor(freq, now) {
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const g = ctx.createGain();
+        const og = ctx.createGain();
+        const ftr = ctx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq * 2, now);
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * 4, now);
+        og.gain.setValueAtTime(0.04, now);
+
+        ftr.type = 'lowpass';
+        ftr.frequency.setValueAtTime(2600, now);
+        ftr.frequency.exponentialRampToValueAtTime(750, now + 0.9);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.15, now + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+
+        osc.connect(ftr); over.connect(og); og.connect(ftr);
+        ftr.connect(g); g.connect(masterGain);
+        osc.start(now); over.start(now);
+        osc.stop(now + 1.35); over.stop(now + 1.35);
+      }
+
+      function playChime(freq, now) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 1.3);
+      }
+
+      function tick() {
+        if (!isPlaying || !ctx) return;
+        const now = ctx.currentTime + 0.04;
+        const bar = Math.floor(step / 8) % chords.length;
+        const sub = step % 8;
+        const chord = chords[bar];
+
+        if (sub === 0) playStrings(chord, now);
+        const arp = [0, 2, 1, 3, 2, 1, 3, 2];
+        playSantoor(chord[arp[sub]], now);
+
+        const lead = melody[step % melody.length];
+        if (lead) playChime(lead, now);
+
+        step = (step + 1) % melody.length;
+      }
+
+      function start() {
+        try {
+          init();
+          if (ctx.state === 'suspended') ctx.resume();
+          if (isPlaying) return;
+          isPlaying = true;
+          masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.58, ctx.currentTime + 0.7);
+          tick();
+          timerId = setInterval(tick, 430);
+          updateUI();
+        } catch (e) {}
+      }
+
+      function pause() {
+        if (!isPlaying) return;
+        isPlaying = false;
+        clearInterval(timerId);
+        try {
+          if (ctx && masterGain) {
+            masterGain.gain.cancelScheduledValues(ctx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+          }
+        } catch (e) {}
+        updateUI();
+      }
+
+      function toggle() { isPlaying ? pause() : start(); }
+
+      function updateUI() {
+        document.getElementById('music-btn').classList.toggle('music-playing', isPlaying);
+        document.getElementById('music-label').textContent = isPlaying ? 'MUTE' : 'PLAY';
+      }
+
+      return { start, pause, toggle };
+    })();
+
+    /* =========================================================================
+       3. 3-LAYER LIVE MOVING BACKGROUND + 5-STOP SCROLL COLOR INTERPOLATOR
+       ========================================================================= */
+    (() => {
+      const canvas = document.getElementById('live-canvas');
+      const ctx = canvas.getContext('2d');
+      const ornaments = Array.from(document.querySelectorAll('.parallax-ornament'));
+      let W = 0, H = 0, dpr = 1;
+      let targetScroll = 0, smoothScroll = 0, scrollVel = 0, t = 0;
+
+      // Exact 5-Stop Light Theme Interpolation
+      const stops = [
+        { p: 0.00, rgb: [250, 246, 240] }, // #FAF6F0 Warm Alabaster Silk
+        { p: 0.25, rgb: [242, 245, 241] }, // #F2F5F1 Soft Sage-Ivory
+        { p: 0.50, rgb: [246, 239, 231] }, // #F6EFE7 Warm Champagne Mist
+        { p: 0.75, rgb: [245, 236, 234] }, // #F5ECEA Subtle Rose-Clay Tint
+        { p: 1.00, rgb: [249, 245, 238] }  // #F9F5EE Alabaster
+      ];
+
+      function interpColor(p) {
+        const c = Math.max(0, Math.min(1, p));
+        for (let i = 0; i < stops.length - 1; i++) {
+          const a = stops[i], b = stops[i + 1];
+          if (c >= a.p && c <= b.p) {
+            const k = (c - a.p) / (b.p - a.p);
+            return `rgb(${Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * k)}, ${Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * k)}, ${Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * k)})`;
+          }
+        }
+        return '#FAF6F0';
+      }
+
+      const motes = [];
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function seedMotes() {
+        motes.length = 0;
+        for (let i = 0; i < 38; i++) {
+          motes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 1.4 + Math.random() * 3.2,
+            depth: 0.2 + Math.random() * 0.8,
+            phase: Math.random() * Math.PI * 2,
+            hue: i % 3 === 0 ? '14, 77, 69' : (i % 3 === 1 ? '196, 154, 82' : '196, 139, 126')
+          });
+        }
+      }
+
+      // Mughal 8-Point Geometric Jaali Lattice
+      function drawJaali(scrollY) {
+        const cell = 76;
+        const offY = -(scrollY * 0.14) % cell;
+        const offX = Math.sin(t * 0.18) * 6;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(196, 154, 82, 0.14)';
+        ctx.lineWidth = 0.8;
+
+        for (let y = offY - cell; y < H + cell; y += cell) {
+          for (let x = offX - cell; x < W + cell; x += cell) {
+            const cx = x + cell * 0.5;
+            const cy = y + cell * 0.5;
+            const r = cell * 0.30;
+            ctx.beginPath();
+            ctx.rect(cx - r * 0.72, cy - r * 0.72, r * 1.44, r * 1.44);
+            ctx.moveTo(cx, cy - r);
+            ctx.lineTo(cx + r, cy);
+            ctx.lineTo(cx, cy + r);
+            ctx.lineTo(cx - r, cy);
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // 3 Sweeping Antique-Gold & Emerald Gossamer Silk Ribbons
+      function drawRibbons(scrollY, vel) {
+        const ribbons = [
+          { yR: 0.24, amp: 28, freq: 0.0065, spd: 0.5,  col: 'rgba(196, 154, 82, 0.22)', w: 1.3 },
+          { yR: 0.54, amp: 32, freq: 0.0055, spd: -0.4, col: 'rgba(14, 77, 69, 0.13)',   w: 1.1 },
+          { yR: 0.80, amp: 24, freq: 0.0075, spd: 0.55, col: 'rgba(196, 139, 126, 0.18)', w: 1.2 }
+        ];
+        ribbons.forEach((rb, idx) => {
+          ctx.save();
+          ctx.beginPath();
+          const baseY = H * rb.yR + Math.sin(scrollY * 0.003 + idx) * 24;
+          const boost = Math.min(Math.abs(vel) * 0.65, 24);
+          for (let x = 0; x <= W; x += 14) {
+            const y = baseY + Math.sin(x * rb.freq + t * rb.spd + scrollY * 0.004) * (rb.amp + boost);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = rb.col;
+          ctx.lineWidth = rb.w;
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      function drawMotes(vel) {
+        motes.forEach(m => {
+          m.y -= 0.14 * m.depth + vel * m.depth * 0.09;
+          if (m.y < -16) { m.y = H + 16; m.x = Math.random() * W; }
+          if (m.y > H + 16) { m.y = -16; m.x = Math.random() * W; }
+          const a = 0.16 + 0.26 * (0.5 + 0.5 * Math.sin(t * 1.5 + m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${m.hue}, ${a})`;
+          ctx.fill();
+        });
+      }
+
+      function animate() {
+        t += 0.014;
+        const prev = smoothScroll;
+        smoothScroll += (targetScroll - smoothScroll) * 0.085;
+        scrollVel = smoothScroll - prev;
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.body.style.backgroundColor = interpColor(smoothScroll / maxScroll);
+
+        ctx.clearRect(0, 0, W, H);
+        drawJaali(smoothScroll);
+        drawRibbons(smoothScroll, scrollVel);
+        drawMotes(scrollVel);
+
+        ornaments.forEach(el => {
+          const spd = parseFloat(el.dataset.speed || 0.12);
+          const rot = parseFloat(el.dataset.rot || 0.04);
+          const ty = ((smoothScroll * spd) % 160) - 40;
+          const deg = smoothScroll * rot + Math.sin(t * 0.65) * 3.5;
+          el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('scroll', () => { targetScroll = window.scrollY || window.pageYOffset; }, { passive: true });
+      window.addEventListener('resize', () => { resize(); seedMotes(); });
+      resize();
+      seedMotes();
+      animate();
+    })();
+
+    /* =========================================================================
+       4. SPARKLE BURST HELPER (USED ON SEAL TAP, RSVP & DUA BUTTON)
+       ========================================================================= */
+    function triggerSparkleBurst(x, y, count = 24) {
+      const colors = ['#D6B16A', '#C49A52', '#0E4D45', '#FAF6F0', '#C48B7E'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'sparkle-particle';
+        const size = 4 + Math.random() * 5;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.background = colors[i % colors.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 45 + Math.random() * 95;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+
+        el.animate([
+          { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.1)`, opacity: 0 }
+        ], { duration: 750 + Math.random() * 350, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }).onfinish = () => el.remove();
+      }
+    }
+
+    /* =========================================================================
+       5. ZERO-OVERLAP 3-PHASE ENVELOPE REVEAL & NAVIGATION
+       ========================================================================= */
+    const envelopeStage = document.getElementById('envelope-stage');
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const openBtn = document.getElementById('open-btn');
+    const mainContent = document.getElementById('main-content');
+    const topControls = document.getElementById('top-controls');
+    const bottomNav = document.getElementById('bottom-nav');
+
+    let opened = false;
+    function openInvitation() {
+      if (opened) return;
+      opened = true;
+
+      const sealRect = document.getElementById('wax-seal').getBoundingClientRect();
+      triggerSparkleBurst(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2, 24);
+
+      RoyalAudio.start();
+      envelopeOverlay.classList.add('opening-ui');
+      envelopeStage.classList.add('phase-1');
+
+      setTimeout(() => envelopeStage.classList.add('phase-2'), 300);
+      setTimeout(() => envelopeStage.classList.add('phase-3'), 360);
+      setTimeout(() => {
+        envelopeOverlay.classList.add('dissolving');
+        document.body.classList.remove('locked');
+        mainContent.classList.remove('opacity-0', 'translate-y-5');
+        mainContent.classList.add('opacity-100', 'translate-y-0');
+
+        topControls.classList.remove('opacity-0', '-translate-y-2.5', 'pointer-events-none');
+        topControls.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+        bottomNav.classList.remove('opacity-0', 'translate-y-5', 'pointer-events-none');
+        bottomNav.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }, 1250);
+    }
+
+    envelopeStage.addEventListener('click', openInvitation);
+    openBtn.addEventListener('click', openInvitation);
+    envelopeStage.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); }
+    });
+
+    document.getElementById('music-btn').addEventListener('click', () => RoyalAudio.toggle());
+    document.getElementById('fullscreen-btn').addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => showToast('Fullscreen unavailable here'));
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      } catch (e) {}
+    });
+
+    // Scroll Reveal Cards
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-item').forEach(el => revealObs.observe(el));
+
+    // Bottom Navigation Tabs + Scroll-Spy
+    const navTabs = document.querySelectorAll('.nav-tab');
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const el = document.getElementById(tab.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const secIds = ['sec-invitation', 'sec-events', 'sec-venues', 'sec-rsvp'];
+    const navObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          navTabs.forEach(t => t.classList.toggle('active', t.dataset.target === en.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -45% 0px' });
+    secIds.forEach(id => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+
+    // Guest Essentials Accordion
+    document.querySelectorAll('.acc-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.acc-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    /* =========================================================================
+       6. INTERACTIVE RSVP FORM & DUA / WISHES WALL
+       ========================================================================= */
+    let rsvpAttending = true;
+    let rsvpGuests = '2';
+
+    const btnYes = document.getElementById('rsvp-yes');
+    const btnNo = document.getElementById('rsvp-no');
+    btnYes.addEventListener('click', () => {
+      rsvpAttending = true;
+      btnYes.className = 'rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider btn-emerald transition-all';
+      btnNo.className = 'rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider border border-[#0E4D45]/30 bg-[#FFFDF9] text-[#4C635E] transition-all';
+    });
+    btnNo.addEventListener('click', () => {
+      rsvpAttending = false;
+      btnNo.className = 'rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider btn-emerald transition-all';
+      btnYes.className = 'rsvp-status-btn py-2.5 px-3 rounded-xl font-ui text-[10px] font-semibold uppercase tracking-wider border border-[#0E4D45]/30 bg-[#FFFDF9] text-[#4C635E] transition-all';
+    });
+
+    document.querySelectorAll('.cnt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rsvpGuests = btn.dataset.count;
+        document.querySelectorAll('.cnt-btn').forEach(b => {
+          b.className = 'cnt-btn py-2 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] font-ui text-[11px] font-semibold text-[#0E4D45]';
+        });
+        btn.className = 'cnt-btn py-2 rounded-lg btn-emerald font-ui text-[11px] font-semibold';
+      });
+    });
+
+    document.querySelectorAll('.ev-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const active = btn.classList.toggle('active');
+        const label = btn.dataset.ev;
+        if (active) {
+          btn.className = 'ev-toggle active py-2 px-1 rounded-lg bg-[#0E4D45] text-[#FAF6F0] font-ui text-[9.5px] font-semibold';
+          btn.textContent = `✓ ${label}`;
+        } else {
+          btn.className = 'ev-toggle py-2 px-1 rounded-lg border border-[#C49A52]/45 bg-[#FFFDF9] text-[#4C635E] font-ui text-[9.5px] font-medium';
+          btn.textContent = label;
+        }
+      });
+    });
+
+    document.getElementById('rsvp-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim() || 'Guest';
+      const note = document.getElementById('rsvp-note').value.trim();
+      const selectedEvs = Array.from(document.querySelectorAll('.ev-toggle.active')).map(b => b.dataset.ev);
+
+      const rect = document.getElementById('confirm-rsvp-btn').getBoundingClientRect();
+      triggerSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+
+      const summary = rsvpAttending
+        ? `Thank you, ${name}! We have noted ${rsvpGuests} guest(s) for ${selectedEvs.length ? selectedEvs.join(', ') : 'the celebrations'}.`
+        : `Thank you for letting us know, ${name}. We will miss you and cherish your duas!`;
+
+      document.getElementById('rsvp-summary-text').textContent = summary;
+      const waMsg = `Assalam-o-Alaikum! R.S.V.P. for Ayaan & Zoya's Wedding:\nName: ${name}\nStatus: ${rsvpAttending ? 'Joyfully Attending' : 'Unable to Attend'}\nGuests: ${rsvpAttending ? rsvpGuests : '0'}\nEvents: ${rsvpAttending ? (selectedEvs.join(', ') || 'All') : 'None'}${note ? '\nNote: ' + note : ''}`;
+      document.getElementById('rsvp-wa-btn').href = `https://wa.me/919829000101?text=${encodeURIComponent(waMsg)}`;
+
+      document.getElementById('rsvp-form').classList.add('hidden');
+      document.getElementById('rsvp-confirmed').classList.remove('hidden');
+      showToast('R.S.V.P. Confirmed!');
+    });
+
+    // Dua Counter & Wishes Wall
+    let duaCount = 128;
+    document.getElementById('send-dua-btn').addEventListener('click', e => {
+      duaCount++;
+      document.getElementById('dua-count').textContent = duaCount;
+      const rect = e.currentTarget.getBoundingClientRect();
+      triggerSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+      showToast('Aameen! Your dua has been sent ✨');
+    });
+
+    document.getElementById('wish-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const nameEl = document.getElementById('wish-name');
+      const msgEl = document.getElementById('wish-msg');
+      const card = document.createElement('div');
+      card.className = 'rounded-xl bg-[#FFFDF9] border border-[#C49A52]/55 p-3.5';
+      const p = document.createElement('p');
+      p.className = 'text-[15.5px] italic text-[#152925] leading-snug';
+      p.textContent = `“${msgEl.value.trim()}”`;
+      const author = document.createElement('div');
+      author.className = 'font-ui text-[9.5px] font-semibold text-[#0E4D45] mt-1.5';
+      author.textContent = `— ${nameEl.value.trim()}`;
+      card.appendChild(p);
+      card.appendChild(author);
+
+      const list = document.getElementById('wishes-list');
+      list.prepend(card);
+      nameEl.value = '';
+      msgEl.value = '';
+      showToast('Your blessing is now live on the wall!');
+    });
+
+    /* =========================================================================
+       7. COUNTDOWN, .ICS CALENDAR, COPY, MODALS & PERSONALIZED SHARE
+       ========================================================================= */
+    function updateCountdown() {
+      const target = new Date('2026-12-18T19:30:00+05:30').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2500);
+    }
+
+    function copyText(text, customMsg = 'Address copied to clipboard') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(customMsg);
+      } catch (e) {
+        showToast('Unable to copy');
+      }
+    }
+
+    function downloadICS(type) {
+      const map = {
+        mehndi: { title: 'Mehndi & Qawali — Ayaan & Zoya', start: '20261217T130000Z', end: '20261217T163000Z', loc: 'The Heritage Courtyard, Civil Lines, Jaipur', file: 'Ayaan-Zoya-Mehndi.ics' },
+        nikah:  { title: 'Nikah Ceremony — Ayaan & Zoya',  start: '20261218T140000Z', end: '20261218T173000Z', loc: 'Royal Orchid Lawn, Tonk Road, Jaipur', file: 'Ayaan-Zoya-Nikah.ics' },
+        walima: { title: 'Walima Reception — Ayaan & Zoya', start: '20261219T143000Z', end: '20261219T180000Z', loc: 'The Grand Darbar Ballroom, Royal Orchid, Jaipur', file: 'Ayaan-Zoya-Walima.ics' }
+      };
+      const ev = map[type];
+      if (!ev) return;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Digi-invite.io//Wedding//EN','BEGIN:VEVENT',`DTSTART:${ev.start}`,`DTEND:${ev.end}`,`SUMMARY:${ev.title}`,`LOCATION:${ev.loc}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = ev.file;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded!');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function openQR(name, addr, mapUrl) {
+      document.getElementById('qr-venue-name').textContent = name;
+      document.getElementById('qr-venue-addr').textContent = addr;
+      const img = document.getElementById('qr-modal-img');
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=0E4D45&bgcolor=ffffff&data=${encodeURIComponent(mapUrl)}`;
+      img.onerror = () => { img.src = 'https://placehold.co/240x240/ffffff/0E4D45?text=MAP+QR'; };
+      document.getElementById('qr-maps-link').href = mapUrl;
+      openModal('qr-modal');
+    }
+
+    ['share-modal', 'qr-modal', 'keepsake-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
+    });
+
+    document.getElementById('keepsake-btn').addEventListener('click', () => openModal('keepsake-modal'));
+    document.getElementById('open-share-btn').addEventListener('click', () => openModal('share-modal'));
+
+    function buildPersonalizedUrl() {
+      const val = document.getElementById('custom-guest-input').value.trim();
+      const base = window.location.href.split('?')[0];
+      return val ? `${base}?guest=${encodeURIComponent(val)}` : base;
+    }
+
+    document.getElementById('copy-custom-link-btn').addEventListener('click', () => {
+      copyText(buildPersonalizedUrl(), 'Personalized guest link copied!');
+    });
+
+    document.getElementById('preview-custom-name-btn').addEventListener('click', () => {
+      const val = document.getElementById('custom-guest-input').value.trim();
+      applyGuestName(val || 'Honoured Guest');
+      closeModal('share-modal');
+      showToast(`Greeting updated for ${currentGuestName}!`);
+    });
+
+    document.getElementById('wa-share-custom-btn').addEventListener('click', () => {
+      const val = document.getElementById('custom-guest-input').value.trim();
+      const link = buildPersonalizedUrl();
+      const msg = `Bismillahir Rahmanir Raheem ✨\n\nDear ${val || 'Honoured Guest'}, you are cordially invited to the royal wedding celebrations of Ayaan & Zoya (17–19 Dec 2026, Jaipur).\n\nTap to open your personalized invitation:\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
